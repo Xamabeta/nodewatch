@@ -5,27 +5,27 @@ import (
 	"runtime"
 )
 
-type SystemCollector struct {
+type SystemInfo struct {
 	Hostname     string
 	OS           string
 	Architecture string
 	CPUs         int
 	GoVersion    string
-	Pid          int
+	PID          int
 }
 
-func CollectSystemInfo() (SystemCollector, error) {
+func CollectSystemInfo() (SystemInfo, error) {
 	hostname, err := os.Hostname()
 	if err != nil {
-		return SystemCollector{}, err
+		return SystemInfo{}, err
 	}
 
-	return SystemCollector{
+	return SystemInfo{
 		Hostname:     hostname,
 		OS:           runtime.GOOS,
 		Architecture: runtime.GOARCH,
 		CPUs:         runtime.NumCPU(),
 		GoVersion:    runtime.Version(),
-		Pid:          os.Getpid(),
+		PID:          os.Getpid(),
 	}, nil
 }

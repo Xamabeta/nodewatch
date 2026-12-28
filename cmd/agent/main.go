@@ -2,18 +2,23 @@ package main
 
 import (
 	"fmt"
+	"log"
+
 	"nodewatch/internal/collector"
+	"nodewatch/internal/version"
 )
 
 func main() {
 
-	fmt.Printf("System Information:\n")
+	fmt.Printf("NodeWatch Agent v%s\n", version.Version)
 
-	fmt.Printf("----------------\n")
+	fmt.Println("System Information:")
+
+	fmt.Println("-------------------")
 
 	sysInfo, err := collector.CollectSystemInfo()
 	if err != nil {
-		fmt.Printf("Error collecting system information: %v\n", err)
+		log.Fatalf("Error collecting system information: %v\n", err)
 		return
 	}
 
@@ -22,6 +27,6 @@ func main() {
 	fmt.Printf("Architecture: %s\n", sysInfo.Architecture)
 	fmt.Printf("CPUs: %d\n", sysInfo.CPUs)
 	fmt.Printf("Go Version: %s\n", sysInfo.GoVersion)
-	fmt.Printf("PID: %d\n", sysInfo.Pid)
+	fmt.Printf("PID: %d\n", sysInfo.PID)
 
 }
