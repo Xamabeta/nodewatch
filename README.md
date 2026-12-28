@@ -12,7 +12,7 @@ através de uma plataforma centralizada.
 
 Em desenvolvimento — v0.1.0
 
-Atualmente, o NodeWatch Agent é capaz de coletar informações básicas do sistema operacional, incluindo hostname, arquitetura, quantidade de CPUs lógicas, versão do Go e identificador do processo (PID).
+Atualmente, o NodeWatch Agent é capaz de coletar informações básicas do sistema operacional, incluindo hostname, arquitetura, quantidade de CPUs lógicas, versão do Go e identificador do processo (PID), além de pegar informações de CPU.
 
 ## Arquitetura
 
@@ -30,6 +30,7 @@ O projeto será dividido em dois componentes principais:
 
 - Go
 - Git
+- gopsutil
 
 ### Planejadas
 
@@ -70,6 +71,16 @@ Architecture: amd64
 CPUs: 4
 Go Version: go1.26.4
 PID: 105781
+CPU Information:
+-------------------
+Total de uso CPU: 13.01%
+Uso por CPU:
+  CPU 0: 20.20%
+  CPU 1: 14.74%
+  CPU 2: 14.43%
+  CPU 3: 20.41%
+
+
 ```
 
 ### Server
@@ -123,11 +134,13 @@ nodewatch/
 ├── internal/
 |   └── collector/
 |      └── system.go
+|      └── cpu.go
 │   └── version/
 │       └── version.go
 ├── .gitignore
 ├── AGENTS.md
 ├── go.mod
+├── go.sum
 └── README.md
 ```
 
@@ -136,7 +149,7 @@ nodewatch/
 - [x] Estrutura inicial do projeto
 - [x] Versionamento compartilhado
 - [x] Coleta de informações do sistema operacional
-- [ ] Monitoramento de CPU
+- [x] Monitoramento de CPU
 - [ ] Monitoramento de memória RAM
 - [ ] Monitoramento de disco
 - [ ] Serialização de métricas em JSON
