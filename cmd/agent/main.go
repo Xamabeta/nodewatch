@@ -19,7 +19,6 @@ func main() {
 	sysInfo, err := collector.CollectSystemInfo()
 	if err != nil {
 		log.Fatalf("Error collecting system information: %v\n", err)
-		return
 	}
 
 	fmt.Printf("Hostname: %s\n", sysInfo.Hostname)
