@@ -1,7 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"nodewatch/internal/version"
+)
 
 func main() {
-	fmt.Println("NodeWatch Agent v0.1.0")
+	fmt.Printf("NodeWatch Agent v%s\n", version.Version)
 }

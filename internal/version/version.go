@@ -1,7 +1,3 @@
-package main
+package version
 
-import "fmt"
-
-func main() {
-	fmt.Println("NodeWatch Server v0.1.0")
-}
+const Version = "0.1.0"
