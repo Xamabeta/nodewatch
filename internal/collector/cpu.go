@@ -1,6 +1,7 @@
 package collector
 
 import (
+	"errors"
 	"time"
 
 	"github.com/shirou/gopsutil/v4/cpu"
@@ -24,7 +25,7 @@ func CollectCPUInfo() (CPUInfo, error) {
 	}
 
 	if len(usoTotal) == 0 {
-		return CPUInfo{}, err
+		return CPUInfo{}, errors.New("failed to retrieve total CPU usage")
 	}
 
 	return CPUInfo{
