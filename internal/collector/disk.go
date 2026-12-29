@@ -24,7 +24,7 @@ func CollectDiskInfo() ([]DiskInfo, error) {
 
 	mounts := make([]DiskInfo, 0, len(parts))
 
-	ignoreFSTypes := IgnoreFSTypes()
+	ignoreFSTypes := ignoreFSTypes()
 
 	for _, part := range parts {
 		if ignoreFSTypes[part.Fstype] {
@@ -32,7 +32,7 @@ func CollectDiskInfo() ([]DiskInfo, error) {
 		}
 		usage, err := disk.Usage(part.Mountpoint)
 
-		if err == nil || usage == nil || usage.Total == 0 {
+		if err != nil || usage == nil || usage.Total == 0 {
 			continue
 		}
 
@@ -54,7 +54,7 @@ func CollectDiskInfo() ([]DiskInfo, error) {
 	return mounts, nil
 }
 
-func IgnoreFSTypes() map[string]bool {
+func ignoreFSTypes() map[string]bool {
 	return map[string]bool{
 		"tmpfs":    true,
 		"devtmpfs": true,
