@@ -20,11 +20,7 @@ func CollectMemoryInfo() (MemoryInfo, error) {
 
 	}
 
-	if vm.Total == 0 {
-		return MemoryInfo{}, errors.New("failed to retrieve memory information")
-	}
-
-	if vm == nil {
+	if vm == nil || vm.Total == 0 {
 		return MemoryInfo{}, errors.New("failed to retrieve memory information")
 	}
 
