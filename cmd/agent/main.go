@@ -5,12 +5,15 @@ import (
 	"log"
 
 	"nodewatch/internal/collector"
+	"nodewatch/internal/units"
 	"nodewatch/internal/version"
 )
 
 func main() {
 
 	fmt.Printf("NodeWatch Agent v%s\n", version.Version)
+
+	fmt.Println("-------------------")
 
 	fmt.Println("System Information:")
 
@@ -28,6 +31,8 @@ func main() {
 	fmt.Printf("Go Version: %s\n", sysInfo.GoVersion)
 	fmt.Printf("PID: %d\n", sysInfo.PID)
 
+	fmt.Println("-------------------")
+
 	fmt.Println("CPU Information:")
 
 	fmt.Println("-------------------")
@@ -42,4 +47,36 @@ func main() {
 	for i, usage := range cpuInfo.PerCPUUsage {
 		fmt.Printf("  CPU %d: %.2f%%\n", i, usage)
 	}
+
+	fmt.Println("-------------------")
+
+	fmt.Println("Memory Information:")
+
+	fmt.Println("-------------------")
+
+	memInfo, err := collector.CollectMemoryInfo()
+	if err != nil {
+		log.Fatalf("Error collecting memory information: %v\n", err)
+	}
+
+	fmt.Printf("Total de memória: %.2f GiB\n", units.BytesToGiB(memInfo.Total))
+	fmt.Printf("Memória usada: %.2f GiB\n", units.BytesToGiB(memInfo.Used))
+	fmt.Printf("Memória disponível: %.2f GiB\n", units.BytesToGiB(memInfo.Available))
+	fmt.Printf("Percentual de memória usada: %.2f%%\n", memInfo.UsedPercent)
+
+	fmt.Println("-------------------")
+
+	fmt.Println("Swap Memory Information:")
+
+	fmt.Println("-------------------")
+
+	swapInfo, err := collector.CollectSwapInfo()
+	if err != nil {
+		log.Fatalf("Error collecting swap memory information: %v\n", err)
+	}
+
+	fmt.Printf("Total de swap: %.2f GiB\n", units.BytesToGiB(swapInfo.Total))
+	fmt.Printf("Swap usada: %.2f GiB\n", units.BytesToGiB(swapInfo.Used))
+	fmt.Printf("Swap livre: %.2f GiB\n", units.BytesToGiB(swapInfo.Free))
+	fmt.Printf("Percentual de swap usada: %.2f%%\n", swapInfo.UsedPercent)
 }
