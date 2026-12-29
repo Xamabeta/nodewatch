@@ -28,6 +28,10 @@ func CollectCPUInfo() (CPUInfo, error) {
 		return CPUInfo{}, errors.New("failed to retrieve total CPU usage")
 	}
 
+	if len(usoPorCPU) == 0 {
+		return CPUInfo{}, errors.New("failed to retrieve per-CPU usage")
+	}
+
 	return CPUInfo{
 		TotalUsage:  usoTotal[0],
 		PerCPUUsage: usoPorCPU,
