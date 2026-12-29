@@ -79,4 +79,27 @@ func main() {
 	fmt.Printf("Swap usada: %.2f GiB\n", units.BytesToGiB(swapInfo.Used))
 	fmt.Printf("Swap livre: %.2f GiB\n", units.BytesToGiB(swapInfo.Free))
 	fmt.Printf("Percentual de swap usada: %.2f%%\n", swapInfo.UsedPercent)
+
+	fmt.Println("-------------------")
+
+	fmt.Println("Disk Information:")
+
+	fmt.Println("-------------------")
+
+	diskInfo, err := collector.CollectDiskInfo()
+	if err != nil {
+		log.Fatalf("Error collecting disk information: %v\n", err)
+	}
+
+	for _, disk := range diskInfo {
+		fmt.Printf("Dispositivo: %s\n", disk.Device)
+		fmt.Printf("Ponto de montagem: %s\n", disk.Mountpoint)
+		fmt.Printf("Sistema de arquivos: %s\n", disk.Fstype)
+		fmt.Printf("Total de espaço: %.2f GiB\n", units.BytesToGiB(disk.Total))
+		fmt.Printf("Espaço usado: %.2f GiB\n", units.BytesToGiB(disk.Used))
+		fmt.Printf("Espaço livre: %.2f GiB\n", units.BytesToGiB(disk.Free))
+		fmt.Printf("Percentual de uso: %.2f%%\n", disk.UsedPercent)
+		fmt.Println("-------------------")
+	}
+
 }
