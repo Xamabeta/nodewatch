@@ -12,7 +12,7 @@ através de uma plataforma centralizada.
 
 Em desenvolvimento — v0.1.0
 
-Atualmente, o NodeWatch Agent é capaz de coletar informações básicas do sistema operacional, incluindo hostname, arquitetura, quantidade de CPUs lógicas, versão do Go e identificador do processo (PID), além de pegar informações de CPU.
+Atualmente, o NodeWatch Agent é capaz de coletar informações básicas do sistema operacional, incluindo hostname, arquitetura, quantidade de CPUs lógicas, versão do Go e identificador do processo (PID), além de pegar informações de CPU e memória.
 
 ## Arquitetura
 
@@ -63,23 +63,38 @@ Saída esperada:
 
 ```text
 NodeWatch Agent v0.1.0
+-------------------
 System Information:
 -------------------
-Hostname: Hostname
+Hostname: luciano
 OS: linux
 Architecture: amd64
 CPUs: 4
 Go Version: go1.26.4
-PID: 105781
+PID: 154301
+-------------------
 CPU Information:
 -------------------
-Total de uso CPU: 13.01%
+Total de uso CPU: 7.91%
 Uso por CPU:
-  CPU 0: 20.20%
-  CPU 1: 14.74%
-  CPU 2: 14.43%
-  CPU 3: 20.41%
-
+  CPU 0: 7.07%
+  CPU 1: 12.12%
+  CPU 2: 3.06%
+  CPU 3: 3.03%
+-------------------
+Memory Information:
+-------------------
+Total de memória: 14.86 GiB
+Memória usada: 9.69 GiB
+Memória disponível: 5.17 GiB
+Percentual de memória usada: 65.21%
+-------------------
+Swap Memory Information:
+-------------------
+Total de swap: 4.00 GiB
+Swap usada: 0.12 GiB
+Swap livre: 3.88 GiB
+Percentual de swap usada: 2.99%
 
 ```
 
@@ -133,8 +148,9 @@ nodewatch/
 │       └── main.go
 ├── internal/
 |   └── collector/
-|      └── system.go
-|      └── cpu.go
+|       └── system.go
+|       └── cpu.go
+|       └── memory.go
 │   └── version/
 │       └── version.go
 ├── .gitignore
