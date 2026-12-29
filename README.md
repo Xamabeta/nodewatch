@@ -166,7 +166,7 @@ nodewatch/
 - [x] Versionamento compartilhado
 - [x] Coleta de informações do sistema operacional
 - [x] Monitoramento de CPU
-- [ ] Monitoramento de memória RAM
+- [x] Monitoramento de memória RAM
 - [ ] Monitoramento de disco
 - [ ] Serialização de métricas em JSON
 - [ ] Comunicação entre Agent e Server

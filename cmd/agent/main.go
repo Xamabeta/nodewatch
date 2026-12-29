@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"nodewatch/internal/collector"
+	"nodewatch/internal/units"
 	"nodewatch/internal/version"
 )
 
@@ -58,15 +59,9 @@ func main() {
 		log.Fatalf("Error collecting memory information: %v\n", err)
 	}
 
-	const gb = 1024 * 1024 * 1024
-
-	bytesToGiB := func(bytes uint64) float64 {
-		return float64(bytes) / float64(gb)
-	}
-
-	fmt.Printf("Total de memória: %.2f GiB\n", bytesToGiB(memInfo.Total))
-	fmt.Printf("Memória usada: %.2f GiB\n", bytesToGiB(memInfo.Used))
-	fmt.Printf("Memória disponível: %.2f GiB\n", bytesToGiB(memInfo.Available))
+	fmt.Printf("Total de memória: %.2f GiB\n", units.BytesToGiB(memInfo.Total))
+	fmt.Printf("Memória usada: %.2f GiB\n", units.BytesToGiB(memInfo.Used))
+	fmt.Printf("Memória disponível: %.2f GiB\n", units.BytesToGiB(memInfo.Available))
 	fmt.Printf("Percentual de memória usada: %.2f%%\n", memInfo.UsedPercent)
 
 	fmt.Println("-------------------")
@@ -80,8 +75,8 @@ func main() {
 		log.Fatalf("Error collecting swap memory information: %v\n", err)
 	}
 
-	fmt.Printf("Total de swap: %.2f GiB\n", bytesToGiB(swapInfo.Total))
-	fmt.Printf("Swap usada: %.2f GiB\n", bytesToGiB(swapInfo.Used))
-	fmt.Printf("Swap livre: %.2f GiB\n", bytesToGiB(swapInfo.Free))
+	fmt.Printf("Total de swap: %.2f GiB\n", units.BytesToGiB(swapInfo.Total))
+	fmt.Printf("Swap usada: %.2f GiB\n", units.BytesToGiB(swapInfo.Used))
+	fmt.Printf("Swap livre: %.2f GiB\n", units.BytesToGiB(swapInfo.Free))
 	fmt.Printf("Percentual de swap usada: %.2f%%\n", swapInfo.UsedPercent)
 }
