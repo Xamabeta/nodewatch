@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"nodewatch/internal/collector"
+	"nodewatch/internal/serializer"
 	"nodewatch/internal/units"
 	"nodewatch/internal/version"
 )
@@ -101,5 +102,27 @@ func main() {
 		fmt.Printf("Percentual de uso: %.2f%%\n", disk.UsedPercent)
 		fmt.Println("-------------------")
 	}
+
+	metrics, err := collector.CollectorMetrics()
+	if err != nil {
+		log.Fatalf("Error collecting metrics: %v\n", err)
+	}
+
+	fmt.Println("Metrics:")
+	fmt.Printf("Timestamp: %s\n", metrics.Timestamp)
+	fmt.Printf("Agent Version: %s\n", metrics.AgentVersion)
+	fmt.Printf("System Information: %d\n", len(metrics.System))
+	fmt.Printf("CPU Information: %d\n", len(metrics.CPU))
+	fmt.Printf("Memory Information: %d\n", len(metrics.Memory))
+	fmt.Printf("Swap Information: %d\n", len(metrics.Swap))
+	fmt.Printf("Disk Information: %d\n", len(metrics.Disk))
+
+	serializedMetrics, err := serializer.SerializeMetricsDebug(metrics)
+	if err != nil {
+		log.Fatalf("Error serializing metrics: %v\n", err)
+	}
+
+	fmt.Println("Serialized Metrics:")
+	fmt.Println(string(serializedMetrics))
 
 }

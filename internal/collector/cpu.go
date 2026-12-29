@@ -8,8 +8,8 @@ import (
 )
 
 type CPUInfo struct {
-	TotalUsage  float64
-	PerCPUUsage []float64
+	TotalUsage  float64   `json:"total_usage"`
+	PerCPUUsage []float64 `json:"per_cpu_usage"`
 }
 
 func CollectCPUInfo() (CPUInfo, error) {
