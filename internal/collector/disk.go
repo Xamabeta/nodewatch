@@ -1,9 +1,9 @@
 package collector
 
 import (
-	"errors"
-
 	"github.com/shirou/gopsutil/v4/disk"
+
+	"nodewatch/internal/units"
 )
 
 type DiskInfo struct {
@@ -22,29 +22,21 @@ func CollectDiskInfo() ([]DiskInfo, error) {
 		return []DiskInfo{}, err
 	}
 
-	if len(parts) == 0 || parts == nil {
-		return []DiskInfo{}, errors.New("failed to retrieve disk partitions information")
-	}
-
-	ignoreFSTypes := map[string]bool{
-		"tmpfs":    true,
-		"devtmpfs": true,
-		"squashfs": true,
-		"overlay":  true,
-		"proc":     true,
-		"sysfs":    true,
-	}
-
 	mounts := make([]DiskInfo, 0, len(parts))
 
 	for _, part := range parts {
-		if ignoreFSTypes[part.Fstype] {
+		if units.IgnoreFSTypes()[part.Fstype] {
 			continue
 		}
 		usage, err := disk.Usage(part.Mountpoint)
 		if err != nil {
 			return []DiskInfo{}, err
 		}
+
+		if usage == nil || usage.Total == 0 {
+			continue
+		}
+
 		mounts = append(mounts, DiskInfo{
 			Device:      part.Device,
 			Mountpoint:  part.Mountpoint,
@@ -54,6 +46,10 @@ func CollectDiskInfo() ([]DiskInfo, error) {
 			Free:        usage.Free,
 			UsedPercent: usage.UsedPercent,
 		})
+	}
+
+	if mounts == nil {
+		mounts = make([]DiskInfo, 0)
 	}
 
 	return mounts, nil
