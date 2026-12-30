@@ -10,10 +10,6 @@ import (
 )
 
 func PrintMetrics(metrics collector.Metrics) {
-	metrics, err := collector.CollectMetrics()
-	if err != nil {
-		log.Fatalf("Error collecting metrics: %v\n", err)
-	}
 
 	fmt.Printf("NodeWatch Agent v%s\n", metrics.AgentVersion)
 
@@ -81,18 +77,9 @@ func PrintMetrics(metrics collector.Metrics) {
 		fmt.Println("-------------------")
 	}
 
-	fmt.Println("Metrics:")
-	fmt.Printf("Timestamp: %s\n", metrics.Timestamp)
-	fmt.Printf("Agent Version: %s\n", metrics.AgentVersion)
-	fmt.Printf("System Information: %v\n", metrics.System)
-	fmt.Printf("CPU Information: %v\n", metrics.CPU)
-	fmt.Printf("Memory Information: %v\n", metrics.Memory)
-	fmt.Printf("Swap Information: %v\n", metrics.Swap)
-	fmt.Printf("Disk Information: %v\n", metrics.Disks)
-
 }
 
-func PrintMetricsJson(metrics collector.Metrics) {
+func PrintMetricsJSON(metrics collector.Metrics) {
 	serializedMetrics, err := serializer.SerializeMetricsDebug(metrics)
 	if err != nil {
 		log.Fatalf("Error serializing metrics: %v\n", err)
