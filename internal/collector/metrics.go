@@ -6,17 +6,16 @@ import (
 )
 
 type Metrics struct {
-	Timestamp    time.Time    `json:"timestamp"`
-	AgentVersion string       `json:"agent_version"`
-	System       []SystemInfo `json:"system"`
-	CPU          []CPUInfo    `json:"cpu"`
-	Memory       []MemoryInfo `json:"memory"`
-	Swap         []SwapInfo   `json:"swap"`
-	Disk         []DiskInfo   `json:"disk"`
+	Timestamp    time.Time  `json:"timestamp"`
+	AgentVersion string     `json:"agent_version"`
+	System       SystemInfo `json:"system"`
+	CPU          CPUInfo    `json:"cpu"`
+	Memory       MemoryInfo `json:"memory"`
+	Swap         SwapInfo   `json:"swap"`
+	Disks        []DiskInfo `json:"disks"`
 }
 
-func CollectorMetrics() (Metrics, error) {
-
+func CollectMetrics() (Metrics, error) {
 	systemInfo, err := CollectSystemInfo()
 	if err != nil {
 		return Metrics{}, err
@@ -27,12 +26,12 @@ func CollectorMetrics() (Metrics, error) {
 		return Metrics{}, err
 	}
 
-	memoryInfo, err := CollectMemoryInfo()
+	infoMemory, err := CollectMemoryInfo()
 	if err != nil {
 		return Metrics{}, err
 	}
 
-	swapInfo, err := CollectSwapInfo()
+	infoSwap, err := CollectSwapInfo()
 	if err != nil {
 		return Metrics{}, err
 	}
@@ -45,10 +44,10 @@ func CollectorMetrics() (Metrics, error) {
 	return Metrics{
 		Timestamp:    time.Now().UTC(),
 		AgentVersion: version.Version,
-		System:       []SystemInfo{systemInfo},
-		CPU:          []CPUInfo{cpuInfo},
-		Memory:       []MemoryInfo{memoryInfo},
-		Swap:         []SwapInfo{swapInfo},
-		Disk:         diskInfo,
+		System:       systemInfo,
+		CPU:          cpuInfo,
+		Memory:       infoMemory,
+		Swap:         infoSwap,
+		Disks:        diskInfo,
 	}, nil
 }
