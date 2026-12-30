@@ -134,7 +134,7 @@ go run ./cmd/agent --json
 ```
 Saída esperada:
 
-```text
+```json
 {
   "timestamp": "2026-12-30T01:53:33.428369495Z",
   "agent_version": "0.1.0",
@@ -262,6 +262,7 @@ nodewatch/
 |   |   └── cpu.go
 |   |   └── memory.go
 |   |   └── disk.go
+|   |   └── metrics.go
 |   ├── units/
 |   |   └── bytes.go
 |   ├── display/
