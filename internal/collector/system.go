@@ -6,12 +6,12 @@ import (
 )
 
 type SystemInfo struct {
-	Hostname     string
-	OS           string
-	Architecture string
-	CPUs         int
-	GoVersion    string
-	PID          int
+	Hostname     string `json:"hostname"`
+	OS           string `json:"os"`
+	Architecture string `json:"architecture"`
+	CPUs         int    `json:"cpus"`
+	GoVersion    string `json:"go_version"`
+	PID          int    `json:"pid"`
 }
 
 func CollectSystemInfo() (SystemInfo, error) {

@@ -14,6 +14,8 @@ Em desenvolvimento — v0.1.0
 
 Atualmente, o NodeWatch Agent é capaz de coletar informações básicas do sistema operacional, incluindo hostname, arquitetura, quantidade de CPUs lógicas, versão do Go e identificador do processo (PID), além de pegar informações de utilizaão de CPU, memória ram e disco.
 
+Atualmente o prgrama já está conseguindo gerar as metricas em formato JSON
+
 ## Arquitetura
 
 O projeto será dividido em dois componentes principais:
@@ -127,6 +129,84 @@ Espaço livre: 148.27 GiB
 Percentual de uso: 32.83%
 -------------------
 ```
+```bash
+go run ./cmd/agent --json
+```
+Saída esperada:
+
+```json
+{
+  "timestamp": "2026-12-30T01:53:33.428369495Z",
+  "agent_version": "0.1.0",
+  "system": {
+    "hostname": "luciano",
+    "os": "linux",
+    "architecture": "amd64",
+    "cpus": 4,
+    "go_version": "go1.26.4",
+    "pid": 224111
+  },
+  "cpu": {
+    "total_usage": 5.583756344547728,
+    "per_cpu_usage": [
+      2.0202020191627037,
+      4.0404040411464095,
+      2.040816328409452,
+      5.00000000174623
+    ]
+  },
+  "memory": {
+    "total": 15956574208,
+    "used": 10814124032,
+    "available": 5142450176,
+    "used_percent": 67.77221658630349
+  },
+  "swap": {
+    "total": 4294963200,
+    "used": 3630370816,
+    "free": 664592384,
+    "used_percent": 84.52623798965261
+  },
+  "disks": [
+    {
+      "device": "/dev/nvme0n1p2",
+      "mountpoint": "/",
+      "fs_type": "ext4",
+      "total": 249792131072,
+      "used": 78103351296,
+      "free": 158925463552,
+      "used_percent": 32.95099431100203
+    },
+    {
+      "device": "/dev/nvme0n1p1",
+      "mountpoint": "/boot/efi",
+      "fs_type": "vfat",
+      "total": 1124999168,
+      "used": 6606848,
+      "free": 1118392320,
+      "used_percent": 0.5872758121008672
+    },
+    {
+      "device": "/dev/loop32",
+      "mountpoint": "/var/lib/waydroid/rootfs",
+      "fs_type": "ext4",
+      "total": 249792131072,
+      "used": 78103351296,
+      "free": 158925463552,
+      "used_percent": 32.95099431100203
+    },
+    {
+      "device": "/dev/loop33",
+      "mountpoint": "/var/lib/waydroid/rootfs/vendor",
+      "fs_type": "ext4",
+      "total": 249792131072,
+      "used": 78103351296,
+      "free": 158925463552,
+      "used_percent": 32.95099431100203
+    }
+  ]
+}
+```
 
 ### Server
 
@@ -182,8 +262,13 @@ nodewatch/
 |   |   └── cpu.go
 |   |   └── memory.go
 |   |   └── disk.go
+|   |   └── metrics.go
 |   ├── units/
 |   |   └── bytes.go
+|   ├── display/
+|   |   └── terminal.go
+|   ├── serializer/
+|   |   └── json.go
 │   └── version/
 │       └── version.go
 ├── .gitignore
@@ -201,7 +286,7 @@ nodewatch/
 - [x] Monitoramento de CPU
 - [x] Monitoramento de memória RAM
 - [X] Monitoramento de disco
-- [ ] Serialização de métricas em JSON
+- [x] Serialização de métricas em JSON
 - [ ] Comunicação entre Agent e Server
 - [ ] Armazenamento em banco de dados
 - [ ] Dashboard web
