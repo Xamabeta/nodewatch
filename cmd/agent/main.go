@@ -19,7 +19,7 @@ func main() {
 
 	flag.Parse()
 
-	if *jsonOut == true {
+	if *jsonOut {
 		display.PrintMetricsJSON(metrics)
 		return
 	}
