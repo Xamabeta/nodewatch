@@ -90,6 +90,9 @@ func PrintMetrics(metrics collector.Metrics) {
 	fmt.Printf("Swap Information: %v\n", metrics.Swap)
 	fmt.Printf("Disk Information: %v\n", metrics.Disks)
 
+}
+
+func PrintMetricsJson(metrics collector.Metrics) {
 	serializedMetrics, err := serializer.SerializeMetricsDebug(metrics)
 	if err != nil {
 		log.Fatalf("Error serializing metrics: %v\n", err)
