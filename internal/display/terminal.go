@@ -85,6 +85,5 @@ func PrintMetricsJSON(metrics collector.Metrics) {
 		log.Fatalf("Error serializing metrics: %v\n", err)
 	}
 
-	fmt.Println("Serialized Metrics:")
 	fmt.Println(string(serializedMetrics))
 }

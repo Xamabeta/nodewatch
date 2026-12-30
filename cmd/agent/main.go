@@ -10,14 +10,14 @@ import (
 
 func main() {
 
+	jsonOut := flag.Bool("json", false, "imprime o resultado em JSON")
+
+	flag.Parse()
+
 	metrics, err := collector.CollectMetrics()
 	if err != nil {
 		log.Fatalf("Error collecting metrics: %v\n", err)
 	}
-
-	jsonOut := flag.Bool("json", false, "imprime o resultado em JSON")
-
-	flag.Parse()
 
 	if *jsonOut {
 		display.PrintMetricsJSON(metrics)
