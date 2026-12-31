@@ -12,9 +12,22 @@ através de uma plataforma centralizada.
 
 Em desenvolvimento — v0.1.0
 
-Atualmente, o NodeWatch Agent é capaz de coletar informações básicas do sistema operacional, incluindo hostname, arquitetura, quantidade de CPUs lógicas, versão do Go e identificador do processo (PID), além de pegar informações de utilizaão de CPU, memória ram e disco.
+O NodeWatch Agent permite monitorar recursos do sistema operacional,
+com suporte a coletas únicas e periódicas, intervalos configuráveis
+e exportação de métricas em JSON e NDJSON.
 
-Atualmente o prgrama já está conseguindo gerar as metricas em formato JSON
+### Funcionalidades disponíveis
+
+- Identificação do sistema operacional e arquitetura.
+- Monitoramento de CPU total e individual.
+- Monitoramento de memória RAM e Swap.
+- Monitoramento de discos e partições.
+- Conversão de unidades de armazenamento para GiB.
+- Serialização de métricas em JSON.
+- Coleta periódica com intervalo configurável.
+- Limitação do número de tentativas de coleta.
+- Recuperação automática após falhas temporárias de coleta.
+- Registro de timestamps em UTC.
 
 ## Arquitetura
 
@@ -227,6 +240,129 @@ NodeWatch Server v0.1.0
 ```bash
 go build -o bin/agent ./cmd/agent
 ```
+### Argumentos do Agent
+
+O NodeWatch permite configurar seu comportamento por meio
+de argumentos de linha de comando.
+
+| Argumento | Tipo | Padrão | Descrição |
+|---|---|---|---|
+| `--json` | bool | false | Habilita a saída em JSON |
+| `--interval` | duration | 0 | Intervalo entre coletas |
+| `--count` | int | 0 | Limite de tentativas de coleta periódica |
+| `--help` | — | — | Exibe os argumentos disponíveis |
+
+### Execução única
+
+Realiza uma coleta e encerra o programa.
+
+```bash
+go run ./cmd/agent
+```
+
+### Execução em JSON
+
+Apresenta as métricas em JSON indentado.
+
+```bash
+go run ./cmd/agent --json
+```
+
+### Monitoramento contínuo
+
+Executa a primeira coleta imediatamente e inicia novas
+coletas em intervalos de 10 segundos.
+
+```bash
+go run ./cmd/agent --interval 10s
+```
+
+Para interromper a execução, pressione Ctrl+C.
+
+### Monitoramento com limite de coletas
+
+Executa três tentativas de coleta com intervalo de
+cinco segundos e encerra automaticamente.
+
+```bash
+go run ./cmd/agent --interval 5s --count 3
+```
+
+### Monitoramento contínuo em NDJSON
+
+Produz um documento JSON compacto por linha, facilitando
+o processamento das métricas por outras aplicações.
+
+```bash
+go run ./cmd/agent --interval 10s --json
+```
+
+### Combinação de argumentos
+
+```bash
+go run ./cmd/agent --interval 3s --count 5 --json
+```
+
+### Comportamento dos argumentos
+
+- A primeira coleta começa imediatamente.
+- Um intervalo igual a zero realiza uma única coleta.
+- Sem intervalo, um contador positivo não habilita a repetição.
+- Um contador igual a zero permite execução periódica ilimitada.
+- Valores negativos de intervalo ou contador são rejeitados.
+- Tentativas com falha também são contabilizadas.
+- Falhas temporárias não interrompem a execução periódica.
+- Coletas demoradas podem ocasionar a perda de eventos do ticker.
+
+### Unidades de tempo
+
+| Unidade | Significado | Exemplo |
+|---|---|---|
+| `ms` | Milissegundos | `500ms` |
+| `s` | Segundos | `10s` |
+| `m` | Minutos | `5m` |
+| `h` | Horas | `1h` |
+
+Também é possível combinar unidades, como `1m30s`.
+
+### Ajuda
+
+```bash
+go run ./cmd/agent --help
+```
+## Formatos de saída
+
+O NodeWatch oferece três formatos de apresentação.
+
+| Formato | Utilização |
+|---|---|
+| Terminal | Visualização das métricas pelo usuário |
+| JSON | Estrutura de dados indentada para coleta única |
+| NDJSON | Fluxo de documentos JSON para monitoramento contínuo |
+
+### Exemplo simplificado de NDJSON
+
+```jsonl
+{"timestamp":"2026-12-30T12:00:00Z","cpu":{"total_usage":23.5}}
+{"timestamp":"2026-12-30T12:00:10Z","cpu":{"total_usage":18.2}}
+{"timestamp":"2026-12-30T12:00:20Z","cpu":{"total_usage":31.7}}
+```
+
+Cada linha representa uma coleta independente.
+
+### Exportação para arquivo
+
+```bash
+go run ./cmd/agent --interval 5s --count 10 --json > metrics.ndjson
+```
+
+### Características das métricas
+
+- Timestamps em UTC.
+- Valores de memória e armazenamento em bytes.
+- Percentuais representados por valores numéricos.
+- Dados enviados para stdout.
+- Mensagens de erro enviadas para stderr.
 
 ### Server
 
@@ -257,6 +393,8 @@ nodewatch/
 │   └── server/
 │       └── main.go
 ├── internal/
+|   ├── agent/
+|   |   └── runner.go
 |   ├── collector/
 |   |   └── system.go
 |   |   └── cpu.go
@@ -284,9 +422,17 @@ nodewatch/
 - [x] Versionamento compartilhado
 - [x] Coleta de informações do sistema operacional
 - [x] Monitoramento de CPU
-- [x] Monitoramento de memória RAM
-- [X] Monitoramento de disco
+- [x] Monitoramento de memória RAM e Swap
+- [x] Monitoramento de disco
 - [x] Serialização de métricas em JSON
+- [x] Coleta periódica de métricas
+- [x] Suporte a NDJSON
+- [x] Intervalos configuráveis
+- [x] Controle de quantidade de coletas
+- [ ] Coleta concorrente com Goroutines
+- [ ] Encerramento seguro
+- [ ] Testes automatizados
+- [ ] Desenvolvimento da API REST
 - [ ] Comunicação entre Agent e Server
 - [ ] Armazenamento em banco de dados
 - [ ] Dashboard web

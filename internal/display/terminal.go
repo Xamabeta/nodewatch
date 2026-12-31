@@ -2,7 +2,6 @@ package display
 
 import (
 	"fmt"
-	"log"
 
 	"nodewatch/internal/collector"
 	"nodewatch/internal/serializer"
@@ -79,11 +78,21 @@ func PrintMetrics(metrics collector.Metrics) {
 
 }
 
-func PrintMetricsJSON(metrics collector.Metrics) {
-	serializedMetrics, err := serializer.SerializeMetricsDebug(metrics)
+func PrintMetricsJSON(metrics collector.Metrics, compact bool) error {
+
+	var serializedMetrics []byte
+	var err error
+
+	if compact {
+		serializedMetrics, err = serializer.SerializeMetrics(metrics)
+	} else {
+		serializedMetrics, err = serializer.SerializeMetricsDebug(metrics)
+	}
+
 	if err != nil {
-		log.Fatalf("Error serializing metrics: %v\n", err)
+		return fmt.Errorf("error serializing metrics: %w", err)
 	}
 
 	fmt.Println(string(serializedMetrics))
+	return nil
 }
