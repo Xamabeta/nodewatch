@@ -4,26 +4,24 @@ import (
 	"flag"
 	"log"
 
-	"nodewatch/internal/collector"
-	"nodewatch/internal/display"
+	"nodewatch/internal/agent"
 )
 
 func main() {
 
 	jsonOut := flag.Bool("json", false, "imprime o resultado em JSON")
+	interval := flag.Duration("interval", 0, "Intervalo entre coletas (ex: 10s, 1m)")
+	count := flag.Int("count", 0, "Quantas vezes vai consultar")
 
 	flag.Parse()
 
-	metrics, err := collector.CollectMetrics()
+	err := agent.Run(agent.Config{
+		Interval: *interval,
+		JSON:     *jsonOut,
+		Count:    *count,
+	})
+
 	if err != nil {
-		log.Fatalf("Error collecting metrics: %v\n", err)
+		log.Fatalf("Agent execution failed: %v", err)
 	}
-
-	if *jsonOut {
-		display.PrintMetricsJSON(metrics)
-		return
-	}
-
-	display.PrintMetrics(metrics)
-
 }
